@@ -18,3 +18,13 @@ if ('IntersectionObserver' in window) {
     const links = $('.links a'), so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)) }), { rootMargin: '-40% 0px -55% 0px' });
     $('section').forEach(s => so.observe(s));
 } else $('.rv').forEach(el => el.classList.add('in'));
+
+const nv = document.querySelector('nav'), mn = document.getElementById('mn');
+if (mn) {
+    const setMenu = open => { nv.classList.toggle('open', open); mn.setAttribute('aria-expanded', open); mn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu') };
+    mn.onclick = () => setMenu(!nv.classList.contains('open'));
+    $('.links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false) });
+    document.addEventListener('click', e => { if (!nv.contains(e.target)) setMenu(false) });
+    matchMedia('(min-width:981px)').addEventListener('change', e => { if (e.matches) setMenu(false) });
+}
